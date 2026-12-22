@@ -9,13 +9,13 @@
 ## Notes-ptBR: Otimizador de FPS e gerenciador de addons. Que addon fez isso? Aponte e descubra. E mais: quantos FPS cada addon custa, um minimapa limpo e gráficos fluidos em cada lugar.
 ## Notes-itIT: Ottimizzatore di FPS e gestore di addon. Quale addon è stato? Indicalo e lo saprai. In più: quanti FPS costa ogni addon, una minimappa pulita e una grafica fluida in ogni luogo.
 ## Author: Favoritchannel
-## Version: 1.1.0
+## Version: 1.1.1
 ## IconTexture: Interface\Icons\INV_Misc_Eye_01
 ## AddonCompartmentFunc: Overseer_OnCompartmentClick
 ## SavedVariables: OverseerDB
 ## SavedVariablesPerCharacter: OverseerCharDB
 ## X-License: MIT
-## X-Website: https://github.com/Favoritchannel/Overseer/releases
+## X-Website: https://www.curseforge.com/wow/addons/overseer-forever-fps-optimizer-addon-manager
 
 Core.lua
 Locales\enUS.lua

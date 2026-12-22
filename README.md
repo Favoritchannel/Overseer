@@ -1,4 +1,6 @@
-# Overseer: FPS optimizer, addon manager and minimap button menu for WoW Forever
+# Overseer: Forever FPS Optimizer, Addon Manager & Minimap Buttons
+
+An FPS optimizer, addon manager and minimap button menu for WoW Forever.
 
 Which addon did that? Point at a window, button or tooltip and Overseer names the addon behind it. It also shows what each addon costs in FPS, lists Lua errors and changed settings, gathers the minimap buttons into one menu and lightens the graphics settings only in the places where your FPS drops.
 
@@ -15,7 +17,7 @@ The pictures show the addon's own windows with sample numbers and made-up addon 
 
 ## Install
 
-Download the archive from [Releases](https://github.com/Favoritchannel/Overseer/releases) and unpack it into `Interface/AddOns` of the game folder. There must be a folder named `!Overseer` there. The exclamation mark matters: it puts Overseer early in the loading order, so it can watch the addons that load after it.
+Install it from [CurseForge](https://www.curseforge.com/wow/addons/overseer-forever-fps-optimizer-addon-manager), or download the archive from [Releases](https://github.com/Favoritchannel/Overseer/releases) and unpack it into `Interface/AddOns` of the game folder. There must be a folder named `!Overseer` there. The exclamation mark matters: it puts Overseer early in the loading order, so it can watch the addons that load after it.
 
 ## Use
 

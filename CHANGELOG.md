@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1
+
+- The link to a new version leads to the project page on CurseForge.
+
 ## 1.1.0
 
 - **New versions.** Overseer hears about a new version from guild and group members who already have it, shows one small notice and then keeps a button with the link in its window. It tells them the number of your version and nothing else. One switch on the Settings page turns this off.
