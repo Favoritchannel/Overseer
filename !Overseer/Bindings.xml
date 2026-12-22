@@ -1,0 +1,14 @@
+<Bindings>
+	<Binding name="OVERSEER_POINT" header="OVERSEER" category="ADDONS">
+		Overseer_Point()
+	</Binding>
+	<Binding name="OVERSEER_WINDOW" category="ADDONS">
+		Overseer_ToggleWindow()
+	</Binding>
+	<Binding name="OVERSEER_DRAWER" category="ADDONS">
+		Overseer_ToggleDrawer()
+	</Binding>
+	<Binding name="OVERSEER_METER" category="ADDONS">
+		Overseer_ToggleMeter()
+	</Binding>
+</Bindings>

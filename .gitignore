@@ -1,0 +1,5 @@
+.private/
+release/
+promo/
+tools/art/
+__pycache__/

@@ -1,0 +1,51 @@
+## Interface: 16001, 16002
+## Title: Overseer
+## Notes: Which addon did that? Point at anything to find out, see what every addon costs you in frames, tidy the minimap and get smooth graphics for each place.
+## Notes-ruRU: Чей это аддон? Наведи и узнай. Ещё Overseer показывает, сколько кадров ест каждый аддон, наводит порядок у миникарты и подбирает плавную графику для каждого места.
+## Notes-deDE: Welches Addon war das? Zeig darauf und du weißt es. Dazu: was jedes Addon an FPS kostet, eine aufgeräumte Minikarte und flüssige Grafik an jedem Ort.
+## Notes-frFR: Quel addon a fait ça ? Montre-le et tu le sauras. Et aussi : les FPS que prend chaque addon, une minicarte propre et des graphismes fluides partout.
+## Notes-esES: ¿Qué addon ha hecho eso? Señálalo y lo sabrás. Además: cuántos FPS quita cada addon, un minimapa limpio y gráficos fluidos en cada lugar.
+## Notes-esMX: ¿Qué addon ha hecho eso? Señálalo y lo sabrás. Además: cuántos FPS quita cada addon, un minimapa limpio y gráficos fluidos en cada lugar.
+## Notes-ptBR: Que addon fez isso? Aponte e descubra. E mais: quantos FPS cada addon custa, um minimapa limpo e gráficos fluidos em cada lugar.
+## Notes-itIT: Quale addon è stato? Indicalo e lo saprai. In più: quanti FPS costa ogni addon, una minimappa pulita e una grafica fluida in ogni luogo.
+## Author: Favoritchannel
+## Version: 1.0.0
+## IconTexture: Interface\Icons\INV_Misc_Eye_01
+## AddonCompartmentFunc: Overseer_OnCompartmentClick
+## SavedVariables: OverseerDB
+## SavedVariablesPerCharacter: OverseerCharDB
+## X-License: MIT
+
+Core.lua
+Locales\enUS.lua
+Locales\deDE.lua
+Locales\frFR.lua
+Locales\esES.lua
+Locales\ptBR.lua
+Locales\itIT.lua
+Locales\plPL.lua
+Locales\ruRU.lua
+Locales\ukUA.lua
+Owner.lua
+Journal.lua
+Addons.lua
+Hunt.lua
+Places.lua
+Graphics.lua
+Auto.lua
+Collector.lua
+UI\Kit.lua
+UI\Meter.lua
+UI\Pointer.lua
+UI\MapButton.lua
+UI\Drawer.lua
+UI\Window.lua
+UI\Overview.lua
+UI\AddonsPage.lua
+UI\JournalPage.lua
+UI\GraphicsPage.lua
+UI\MinimapPage.lua
+UI\SettingsPage.lua
+UI\HuntPanel.lua
+Options.lua
+Start.lua
