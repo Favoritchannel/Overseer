@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.2
+
+- The addon menu opens calmly: icons fade in where they belong and no longer appear twice.
+
 ## 1.1.1
 
 - The link to a new version leads to the project page on CurseForge.

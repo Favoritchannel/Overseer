@@ -7,7 +7,7 @@ local function group(name, f) groups[name] = f end
 
 if not only then
 	local bad = 0
-	for _, name in ipairs({ "core", "owner", "journal", "addons", "hunt", "places", "graphics", "auto", "collector", "screens", "pointer", "rest", "hands", "aside", "verdict", "buttons", "goal", "sturdy", "keys", "version" }) do
+	for _, name in ipairs({ "core", "owner", "journal", "addons", "hunt", "places", "graphics", "auto", "collector", "screens", "pointer", "rest", "hands", "aside", "verdict", "buttons", "goal", "sturdy", "keys", "version", "menu" }) do
 		local command = '"' .. lua .. '" tests/overseer_test.lua ' .. name
 		-- cmd.exe drops the outer pair of quotes.
 		local code = os.execute(package.config:sub(1, 1) == "\\" and '"' .. command .. '"' or command)
@@ -855,6 +855,29 @@ group("keys", function()
 	if field() then field():Click() field():Click("RightButton") end same(GetBindingKey(POINT), "BUTTON4", "nothing changes in combat") client.peace() client.pass(0.5)
 	if not field() then ns.Window.Open("settings") client.pass(1) end
 	field():Click("RightButton") check(not GetBindingKey(POINT) and field(L.NO_KEY), "right click removes it")
+end)
+
+group("menu", function()
+	start() client.pass(12) ns.Drawer.Close() client.pass(1)
+	-- Every icon goes from invisible to visible once and never moves or shrinks on the way.
+	for round = 1, 2 do
+		ns.Drawer.Open(true)
+		local cells, spots, last = {}, {}, {}
+		for _, f in ipairs(client.frames) do if f.back and f.label and f.parent == OverseerDrawer and f:IsShown() then cells[#cells + 1] = f end end
+		check(#cells > 5, "icons in the menu")
+		for i, cell in ipairs(cells) do last[i], spots[i] = cell:GetAlpha(), cell:GetLeft() - OverseerDrawer:GetLeft() same(last[i], 0, "invisible at first") end
+		for _ = 1, 40 do
+			client.pass(1 / 60, 1 / 60)
+			for i, cell in ipairs(cells) do
+				local alpha = cell:GetAlpha()
+				if alpha < last[i] - 0.001 or cell:GetScale() ~= 1 or math.abs(cell:GetLeft() - OverseerDrawer:GetLeft() - spots[i]) > 0.01 then check(false, "icon " .. i .. " jumps in round " .. round) end
+				last[i] = alpha
+			end
+		end
+		for i in ipairs(cells) do same(last[i], 1, "visible in the end") end
+		ns.Drawer.Close() client.pass(1)
+	end
+	ns.db.motion = false ns.Drawer.Open(true) for _, f in ipairs(client.frames) do if f.back and f.label and f.parent == OverseerDrawer and f:IsShown() then same(f:GetAlpha(), 1, "at once without animations") end end
 end)
 
 group("version", function()

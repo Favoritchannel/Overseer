@@ -288,10 +288,8 @@ function D.Open(pinned)
 		drawer:SetAlpha(t)
 		if relative then drawer:SetPoint(point, relative, to, x, y + 10 * direction * (1 - t)) end
 	end)
-	for i = 1, drawer.shownCount do
-		local cell = cells[i]
-		K.Animate(cell, "pop", 0.24, function(t) cell:SetScale(math.max(0.5 + 0.5 * t, 0.1)) end, { delay = math.min(i * 0.012, 0.2), ease = K.easeBack })
-	end
+	-- Only alpha: scaling a cell also scales its offset and makes the icon fly in from the corner.
+	for i = 1, drawer.shownCount do K.FadeIn(cells[i], 0.16, math.min(i * 0.01, 0.16)) end
 end
 
 function D.Close()
