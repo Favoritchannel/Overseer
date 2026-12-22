@@ -146,4 +146,6 @@ ns.locales.de = {
 	POINT_AGAIN = "Strg: etwas anderes auswählen", COLLECT_OTHERS = "Auch Addons ohne eigenen Knopf zeigen", LAUNCH_TIP = "Klick: öffnen.\nRechtsklick: in Overseer ansehen.",
 	NEWS = "Was passiert ist: %d neu",
 	BAG_BUTTON = "Knopf für das Addon-Menü", BAG_TIP = "Der mit den Würfeln. Ohne ihn öffnet der Overseer-Knopf das Menü.", BAG_HELP = "Klick: dein Addon-Menü.\nRechtsklick: auswählen, was hineinkommt.\nZieh ihn, wohin du willst.",
+	UPDATE_TITLE = "Neue Version verfügbar", UPDATE_TEXT = "Overseer %s ist da. Du hast %s.", UPDATE_LINK = "Link holen", UPDATE_BUTTON = "Version %s ist da",
+	UPDATE_WATCH = "Neue Versionen melden", UPDATE_TIP = "Overseer kann nicht ins Internet. Von einer neuen Version erfährt es durch Gilden- und Gruppenmitglieder, die sie schon haben. Es schickt ihnen nur die Nummer deiner Version.",
 }

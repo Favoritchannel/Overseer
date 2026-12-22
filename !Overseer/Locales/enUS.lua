@@ -169,4 +169,6 @@ ns.locales.en = {
 	POINT_AGAIN = "Ctrl: pick something else", COLLECT_OTHERS = "Also show addons that have no button", LAUNCH_TIP = "Click: open it.\nRight click: see it in Overseer.",
 	NEWS = "What happened: %d new",
 	BAG_BUTTON = "Addon menu button", BAG_TIP = "The one with the blocks. Without it, the Overseer button opens the menu.", BAG_HELP = "Click: your addon menu.\nRight click: choose what goes in.\nDrag it anywhere you like.",
+	UPDATE_TITLE = "A new version is out", UPDATE_TEXT = "Overseer %s is here. You have %s.", UPDATE_LINK = "Get the link", UPDATE_BUTTON = "Version %s is out",
+	UPDATE_WATCH = "Tell me about new versions", UPDATE_TIP = "Overseer cannot go online. It hears about a new version from guild and group members who already have it. All it sends them is the number of your version.",
 }

@@ -61,6 +61,20 @@ local function navButton(i, page)
 	page.button = b
 end
 
+function W.CopyLink()
+	K.Copy(L.UPDATE_TITLE, ns.Version.link)
+end
+
+function W.ShowUpdate()
+	if not frame then return end
+	local version = ns.Version.Newer()
+	frame.update:SetShown(version ~= nil)
+	if not version then return end
+	frame.update:SetLabel(L.UPDATE_BUTTON:format(version))
+	frame.update.tipTitle, frame.update.tipText = L.UPDATE_TITLE, L.UPDATE_TEXT:format(version, ns.Version.mine)
+end
+ns.Listen("VERSION", W.ShowUpdate)
+
 local function build()
 	frame = CreateFrame("Frame", "OverseerWindow", UIParent)
 	frame:SetSize(WIDTH, HEIGHT)
@@ -104,6 +118,10 @@ local function build()
 	frame.pill:SetSize(NAV, NAV_ROW - 6)
 	K.Surface(frame.pill, "nav")
 	for i, page in ipairs(W.pages) do navButton(i, page) end
+
+	frame.update = K.Button(frame, "", W.CopyLink)
+	frame.update:SetPoint("BOTTOMLEFT", 20, 22)
+	W.ShowUpdate()
 
 	local close = K.CloseButton(frame, W.Close)
 	close:SetPoint("TOPRIGHT", -20, -20)

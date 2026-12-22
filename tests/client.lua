@@ -502,7 +502,7 @@ end
 function client.load(folder)
 	client.events, client.timers = {}, {}
 	local ns = {}
-	client.addon("!Overseer", { title = "Overseer", Version = "1.0.0", IconTexture = "Interface\\Icons\\INV_Misc_Eye_01", cost = 0.01 })
+	client.addon("!Overseer", { title = "Overseer", Version = client.version or "1.1.0", ["X-Website"] = "https://example.org/overseer", IconTexture = "Interface\\Icons\\INV_Misc_Eye_01", cost = 0.01 })
 	for line in io.lines(folder .. "/!Overseer.toc") do
 		line = line:gsub("%s+$", "")
 		if line ~= "" and line:sub(1, 1) ~= "#" then
@@ -543,6 +543,18 @@ function client.walk(map, resting)
 	client.map, client.resting = map, resting
 	client.fire("ZONE_CHANGED_NEW_AREA")
 end
+
+-- Guild, group and the hidden addon channel
+LE_PARTY_CATEGORY_INSTANCE = 2
+client.sent = {}
+function IsInGuild() return client.guild end
+function IsInRaid() return client.group == "RAID" end
+function IsInGroup(category) if category == LE_PARTY_CATEGORY_INSTANCE then return client.group == "INSTANCE_CHAT" end return client.group ~= nil end
+C_ChatInfo = {}
+function C_ChatInfo.RegisterAddonMessagePrefix(prefix) client.prefix = prefix return 0 end
+function C_ChatInfo.InChatMessagingLockdown() return client.lockdown or false end
+function C_ChatInfo.SendAddonMessage(prefix, text, channel) client.sent[#client.sent + 1] = prefix .. " " .. text .. " " .. channel return 0 end
+function client.hear(text, channel, prefix) client.fire("CHAT_MSG_ADDON", prefix or "Overseer", text, channel or "GUILD", "Someone-Realm") end
 
 -- Key bindings
 client.bindings = { W = "MOVEFORWARD" }

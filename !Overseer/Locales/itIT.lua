@@ -146,4 +146,6 @@ ns.locales.it = {
 	POINT_AGAIN = "Ctrl: scegli qualcos'altro", COLLECT_OTHERS = "Mostra anche gli addon senza pulsante", LAUNCH_TIP = "Clic: aprilo.\nClic destro: guardalo in Overseer.",
 	NEWS = "Cos'è successo: %d novità",
 	BAG_BUTTON = "Pulsante del menu addon", BAG_TIP = "Quello con i cubi. Senza, il menu si apre dal pulsante di Overseer.", BAG_HELP = "Clic: il menu dei tuoi addon.\nClic destro: scegli cosa contiene.\nTrascinalo dove vuoi.",
+	UPDATE_TITLE = "È uscita una nuova versione", UPDATE_TEXT = "È arrivato Overseer %s. Tu hai la %s.", UPDATE_LINK = "Mostra il link", UPDATE_BUTTON = "Versione %s",
+	UPDATE_WATCH = "Avvisa delle nuove versioni", UPDATE_TIP = "Overseer non può andare su Internet. Viene a sapere di una nuova versione dai membri della gilda o del gruppo che ce l'hanno già. A loro invia solo il numero della tua.",
 }

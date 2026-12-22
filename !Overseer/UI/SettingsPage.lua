@@ -179,11 +179,12 @@ function page.Build(parent)
 	switch(look, L.MOTION, L.MOTION_TIP, function() return db.motion end, function(on) db.motion = on end)
 	buildKey(look)
 
-	local screen = group(parent, 2, 56, 5, L.GROUP_SCREEN)
+	local screen = group(parent, 2, 56, 6, L.GROUP_SCREEN)
 	switch(screen, L.OWN_BUTTON, L.OWN_BUTTON_TIP, function() return db.map.shown end, ns.MapButton.Show)
 	switch(screen, L.BAG_BUTTON, L.BAG_TIP, function() return db.bag.shown and db.buttons.gather end, ns.MapButton.ShowBag)
 	choice(screen, L.BADGE, L.BADGE_TIP, badges)
 	switch(screen, L.FIGHT_CLOSE, nil, function() return db.window.fight end, function(on) db.window.fight = on end)
+	switch(screen, L.UPDATE_WATCH, L.UPDATE_TIP, function() return db.updates end, ns.Version.SetOn)
 	local back = K.Button(screen, L.PUT_BACK, putBack)
 	back.tipTitle, back.tipText = L.PUT_BACK, L.PUT_BACK_TIP
 	back:SetPoint("LEFT", screen, "TOPLEFT", 14, nextLine(screen))
@@ -195,7 +196,7 @@ function page.Build(parent)
 	switch(meter, L.METER_LOCK, nil, function() return db.meter.locked end, function(on) ns.Meter.Set("locked", on) end)
 	choice(meter, L.METER_SIZE, nil, sizes(ns.Meter.SIZES, function() return db.meter.scale end, function(size) ns.Meter.Set("scale", size) end))
 
-	local journal = group(parent, 2, second, 4, L.PAGE_JOURNAL)
+	local journal = group(parent, 2, second + ROW, 3, L.PAGE_JOURNAL)
 	switch(journal, L.WATCH_SOUND, L.WATCH_SOUND_TIP, function() return db.watch.sound end, function(on) db.watch.sound = on end)
 	switch(journal, L.WATCH_CHAT, L.WATCH_CHAT_TIP, function() return db.watch.chat end, function(on) db.watch.chat = on end)
 end

@@ -146,4 +146,6 @@ ns.locales.pl = {
 	POINT_AGAIN = "Ctrl: wybierz coś innego", COLLECT_OTHERS = "Pokazuj też dodatki bez przycisku", LAUNCH_TIP = "Klik: otwórz.\nPrawy klik: zobacz w Overseerze.",
 	NEWS = "Co się działo: %d nowych",
 	BAG_BUTTON = "Przycisk menu dodatków", BAG_TIP = "Ten z kostkami. Bez niego menu otwiera przycisk Overseera.", BAG_HELP = "Klik: menu dodatków.\nPrawy klik: wybierz, co ma w nim być.\nPrzeciągnij, gdzie chcesz.",
+	UPDATE_TITLE = "Jest nowa wersja", UPDATE_TEXT = "Overseer %s już jest. Masz %s.", UPDATE_LINK = "Pokaż link", UPDATE_BUTTON = "Wersja %s",
+	UPDATE_WATCH = "Mów mi o nowych wersjach", UPDATE_TIP = "Overseer nie ma dostępu do internetu. O nowej wersji dowiaduje się od członków gildii i grupy, którzy już ją mają. Wysyła im tylko numer twojej.",
 }

@@ -7,7 +7,7 @@ local function group(name, f) groups[name] = f end
 
 if not only then
 	local bad = 0
-	for _, name in ipairs({ "core", "owner", "journal", "addons", "hunt", "places", "graphics", "auto", "collector", "screens", "pointer", "rest", "hands", "aside", "verdict", "buttons", "goal", "sturdy", "keys" }) do
+	for _, name in ipairs({ "core", "owner", "journal", "addons", "hunt", "places", "graphics", "auto", "collector", "screens", "pointer", "rest", "hands", "aside", "verdict", "buttons", "goal", "sturdy", "keys", "version" }) do
 		local command = '"' .. lua .. '" tests/overseer_test.lua ' .. name
 		-- cmd.exe drops the outer pair of quotes.
 		local code = os.execute(package.config:sub(1, 1) == "\\" and '"' .. command .. '"' or command)
@@ -716,7 +716,7 @@ group("screens", function()
 			for _, problem in ipairs(overlaps(root)) do check(false, lang .. " " .. font.id .. " " .. what .. " " .. problem) end
 			passed = passed + 1
 		end
-		ns.Window.Open("overview") look("overview")
+		ns.Version.newest = "10.10.10" ns.Say("VERSION") ns.Window.Open("overview") look("overview")
 		ns.Collector.SetOn(true) G.SetAll("auto") look("overview busy")
 		for _, why in ipairs({ "enough", "trying", "helps", "useless" }) do ns.db.learned.world.why = why look("overview " .. why) end
 		G.rival = "Platewright" ns.Window.Go("graphics") look("rival") G.rival = nil
@@ -855,6 +855,35 @@ group("keys", function()
 	if field() then field():Click() field():Click("RightButton") end same(GetBindingKey(POINT), "BUTTON4", "nothing changes in combat") client.peace() client.pass(0.5)
 	if not field() then ns.Window.Open("settings") client.pass(1) end
 	field():Click("RightButton") check(not GetBindingKey(POINT) and field(L.NO_KEY), "right click removes it")
+end)
+
+group("version", function()
+	client.guild = true
+	start() client.instance = nil
+	local V, L = ns.Version, ns.L
+	local function button() for _, f in ipairs(client.frames) do if f.kind == "Button" and f:IsVisible() and type(f.text) == "table" and f.text:GetText() == L.UPDATE_BUTTON:format(V.newest or "") then return f end end end
+	local function toast() for _, f in ipairs(client.frames) do if f.kind == "FontString" and f.text == L.UPDATE_TITLE and f:IsVisible() then return true end end return false end
+	same(client.prefix, "Overseer", "listens") client.pass(30)
+	same(table.concat(client.sent, ","), "Overseer 1.1.0 GUILD", "one word to the guild, none to a missing group")
+	-- What is no version is ignored.
+	for _, text in ipairs({ "", "1", "1.1", "9.9.9.9", "100.0.0", "3.1.0", "99.99.99", "1.2.0|cffff0000", "x", client.SECRET }) do client.hear(text) end
+	client.hear("1.2.0", "WHISPER") client.hear("1.2.0", "GUILD", "Other") client.hear("1.2.0", client.SECRET)
+	check(not V.newest, "nonsense, whispers and other prefixes do not count") client.hear("1.1.0") check(not V.newest, "the same version is no news")
+	-- Answers to older copies.
+	client.sent = {} client.pass(60) for _ = 1, 20 do client.hear("1.0.0") end client.pass(9) same(#client.sent, 1, "one answer to many") client.hear("1.0.9") client.pass(9) same(#client.sent, 1, "then a rest") client.pass(60) same(#client.sent, 2, "the answer comes later")
+	client.pass(60) client.hear("1.0.0") client.hear("1.1.0") client.pass(70) same(#client.sent, 2, "silent if somebody else answered")
+	client.sent = {} client.group = "RAID" client.fire("GROUP_JOINED") client.pass(6) same(client.sent[1], "Overseer 1.1.0 RAID", "tells the raid") client.pass(60)
+	client.lockdown = true client.hear("1.0.0", "RAID") client.pass(70) same(#client.sent, 1, "silent while the client forbids it") client.lockdown = nil client.group = "INSTANCE_CHAT" client.hear("1.0.0", "INSTANCE_CHAT") client.pass(70) same(client.sent[2], "Overseer 1.1.0 INSTANCE_CHAT", "a group of strangers") client.group = nil
+	-- A newer one: not in a fight, once, then only the button.
+	client.fight() client.hear("1.10.0") client.pass(1) same(V.newest, "1.10.0", "heard") check(not toast(), "no toast in a fight") client.peace() client.pass(1) check(toast(), "after it")
+	client.hear("1.9.0") same(V.newest, "1.10.0", "ten is more than nine")
+	client.pass(25) check(not toast(), "goes by itself") client.hear("1.10.0") client.pass(1) check(not toast(), "once for each version")
+	ns.Window.Open("overview") client.pass(1) check(button(), "the button stays") button():Click() client.pass(0.5)
+	local link for _, f in ipairs(client.frames) do if f.kind == "EditBox" and f:IsVisible() and f:GetText() == "https://example.org/overseer" then link = true end end check(link, "and gives the link") ns.Kit.ResetDialogs()
+	client.sent = {} V.SetOn(false) check(not button(), "switched off") client.hear("1.11.0") client.hear("1.0.0") client.pass(70) same(#client.sent, 0, "says nothing") same(V.newest, "1.10.0", "hears nothing")
+	V.SetOn(true) check(button(), "and on again") client.pass(2) same(#client.sent, 1, "tells the guild at once")
+	local db = OverseerDB client.sent = {} start(db) V, L = ns.Version, ns.L client.hear("1.10.0") client.pass(12) check(not toast(), "the next login does not repeat the toast") ns.Window.Open("overview") client.pass(1) check(button(), "but the button is there")
+	client.version = "1.10.0" start(db) V, L = ns.Version, ns.L client.hear("1.10.0") ns.Window.Open("overview") client.pass(1) check(not V.newest and not button(), "gone after the update") client.version, client.guild = nil, nil
 end)
 
 group("sturdy", function()

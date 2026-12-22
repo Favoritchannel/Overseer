@@ -26,6 +26,7 @@ Download the archive from [Releases](https://github.com/Favoritchannel/Overseer/
 - The key for pointing is set on the Settings page: click the field, press the key. Keys for the window, the menu and the FPS meter are in the game's key bindings under AddOns, Overseer.
 - A red number on the eye means something needs your look: an error or a changed setting. One click opens it.
 - Nine languages: English, German, French, Spanish, Portuguese, Italian, Polish, Ukrainian and Russian. Overseer follows the game; another one can be chosen on the Settings page.
+- A new version is announced once by a small notice, later by a button in the window. Copies of Overseer in a guild or group tell each other their version number over the hidden addon channel, nothing else. The switch is on the Settings page.
 - Next to the language there is a choice of fonts. Every language remembers its own, and only fonts that have all its letters are offered.
 
 ## What is where

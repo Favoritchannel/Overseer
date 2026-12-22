@@ -146,4 +146,6 @@ ns.locales.es = {
 	POINT_AGAIN = "Ctrl: elegir otra cosa", COLLECT_OTHERS = "Mostrar también addons sin botón", LAUNCH_TIP = "Clic: abrirlo.\nClic derecho: verlo en Overseer.",
 	NEWS = "Historial: %d nuevos",
 	BAG_BUTTON = "Botón del menú de addons", BAG_TIP = "El de los cubos. Sin él, el menú lo abre el botón de Overseer.", BAG_HELP = "Clic: tu menú de addons.\nClic derecho: elegir qué va dentro.\nArrástralo adonde quieras.",
+	UPDATE_TITLE = "Hay una versión nueva", UPDATE_TEXT = "Ya está aquí Overseer %s. Tienes la %s.", UPDATE_LINK = "Ver el enlace", UPDATE_BUTTON = "Versión %s",
+	UPDATE_WATCH = "Avisar de versiones nuevas", UPDATE_TIP = "Overseer no puede conectarse a Internet. Se entera de una versión nueva por miembros de tu hermandad o grupo que ya la tienen. Solo les envía el número de la tuya.",
 }

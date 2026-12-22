@@ -26,8 +26,8 @@ FORBIDDEN = ["SendChatMessage", "SendAddonMessage", "C_ChatInfo", "RunScript", "
              "PickupContainerItem", "setfenv", "getfenv", "seterrorhandler", "SetBinding", "ConsoleExec"]
 # A global of the client that the journal listens to when it is there.
 ALLOWED = {("Journal.lua", "BugGrabber")}
-# The one key the player sets on the Settings page.
-ALLOWED_CALLS = {("SettingsPage.lua", "SetBinding")}
+# The one key the player sets on the Settings page, and the version number for other copies of the addon.
+ALLOWED_CALLS = {("SettingsPage.lua", "SetBinding"), ("Version.lua", "C_ChatInfo"), ("Version.lua", "SendAddonMessage")}
 LEAKS = [(r"\b[A-Za-z]:[\\/]\w", "machine path"),
          (r"\b(TODO|FIXME|XXX|HACK)\b", "unfinished note")]
 # Names that must not get out, one "reason<tab>pattern" a line. The list itself stays on the author's computer.

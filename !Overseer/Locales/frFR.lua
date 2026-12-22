@@ -146,4 +146,6 @@ ns.locales.fr = {
 	POINT_AGAIN = "Ctrl : choisir autre chose", COLLECT_OTHERS = "Montrer aussi les addons sans bouton", LAUNCH_TIP = "Clic : l'ouvrir.\nClic droit : le voir dans Overseer.",
 	NEWS = "Historique : %d de plus",
 	BAG_BUTTON = "Bouton du menu des addons", BAG_TIP = "Celui avec les cubes. Sans lui, le bouton d'Overseer ouvre le menu.", BAG_HELP = "Clic : le menu de tes addons.\nClic droit : choisir ce qu'il contient.\nFais-le glisser où tu veux.",
+	UPDATE_TITLE = "Nouvelle version disponible", UPDATE_TEXT = "Overseer %s est sorti. Tu as la %s.", UPDATE_LINK = "Obtenir le lien", UPDATE_BUTTON = "Version %s sortie",
+	UPDATE_WATCH = "Signaler les nouvelles versions", UPDATE_TIP = "Overseer n'a pas accès à Internet. Il apprend l'existence d'une nouvelle version par les membres de ta guilde ou de ton groupe qui l'ont déjà. Il ne leur envoie que le numéro de la tienne.",
 }

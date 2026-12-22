@@ -80,6 +80,7 @@ ns.DEFAULTS = {
 	allCharacters = false,
 	greeted = false,
 	motion = true,
+	updates = true,
 	window = { scale = 1, fight = true },
 }
 

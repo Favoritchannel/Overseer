@@ -44,6 +44,19 @@ local function greet(again)
 	if toast then toast.again = function() greet(true) end end
 end
 
+-- One toast for each version, between fights and outside instances. After that only the button in the window.
+local function announce()
+	local version = ns.Version.Newer()
+	if not version or ns.db.toldVersion == version or ns.Places.kind ~= "world" and ns.Places.kind ~= "city" then return end
+	ns.AfterCombat("version", function()
+		if K.Toast("scroll", L.UPDATE_TITLE, L.UPDATE_TEXT:format(version, ns.Version.mine), L.UPDATE_LINK, ns.Window.CopyLink, 20) then
+			ns.db.toldVersion = version
+		end
+	end)
+end
+ns.Listen("VERSION", announce)
+ns.On("PLAYER_ENTERING_WORLD", function() C_Timer.After(8, announce) end)
+
 -- Lowered values are either left over from a crash or chosen on the character screen. Only the user can tell.
 ns.Listen("LOOK_LOST", function()
 	C_Timer.After(5, function()
