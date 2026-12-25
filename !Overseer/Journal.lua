@@ -32,6 +32,16 @@ local function wanted(item)
 	return badge == "all" and not isNoise(item)
 end
 
+local seenAt = 0
+-- An addon that puts the old value back has changed nothing.
+local function forget(item)
+	byKey[item.key] = nil
+	for i, one in ipairs(J.items) do
+		if one == item then table.remove(J.items, i) break end
+	end
+	if item.first > seenAt and wanted(item) then J.unseen = math.max(J.unseen - 1, 0) end
+end
+
 function J.Add(item)
 	local key = item.kind .. "\1" .. item.owner .. "\1" .. item.what
 	order = order + 1
@@ -45,8 +55,9 @@ function J.Add(item)
 		known.new = item.new
 		known.text = item.text or known.text
 		item = known
+		if item.kind == "setting" and item.old == item.new then forget(item) end
 	else
-		item.key, item.count, item.order, item.time = key, 1, order, GetTime()
+		item.key, item.count, item.order, item.first, item.time = key, 1, order, order, GetTime()
 		byKey[key] = item
 		J.items[#J.items + 1] = item
 		if #J.items > LIMIT then
@@ -80,6 +91,7 @@ function J.CountErrors()
 end
 
 function J.MarkSeen()
+	seenAt = order
 	if J.unseen == 0 then return end
 	J.unseen = 0
 	ns.Say("SEEN")
@@ -333,9 +345,12 @@ local function onChatLine(_, text)
 	looked = looked + 1
 	if looked > MOST then return end
 	local stack = Plain(debugstack(3, 20, 20))
-	-- Player chat goes through MessageEventHandler even if a chat addon reformats it.
-	if type(stack) ~= "string" or stack:find("MessageEventHandler", 1, true) then return end
-	local owner = O.NearestAddon(stack)
+	-- Player chat comes from the chat frame's own event handler. A chat addon may replace MessageEventHandler and
+	-- vanish from the trace with a tail call, so the file of OnEvent counts too.
+	if type(stack) ~= "string" or stack:find("MessageEventHandler", 1, true)
+		or stack:find("Blizzard_ChatFrameBase[\\/]Shared[\\/]ChatFrame%.lua") then return end
+	-- An addon that wraps AddMessage sits in every trace. The author of the line is whoever called the outermost one.
+	local owner = O.NearestAddon(stack:match(".*in function ['`]AddMessage'(.*)")) or O.NearestAddon(stack)
 	if not owner or owner == ns.GAME then return end
 	text = O.Strip(text)
 	if text == "" then return end

@@ -195,11 +195,36 @@ group("journal", function()
 	client.stack = "[Interface/AddOns/ChatTailor/Core.lua]:5: in function\n[Interface/AddOns/Blizzard_ChatFrameBase/Mainline/ChatFrameOverrides.lua]:350: in function 'MessageEventHandler'"
 	DEFAULT_CHAT_FRAME:AddMessage("[Somebody]: hi") client.stack = nil
 	same(J.CountKind("chat"), 1, "people's words are not the chat addon's doing")
+	-- RingTimer wraps AddMessage, ChatTailor replaces the message handler with a tail call.
+	local wrapped = "[Interface/AddOns/RingTimer/Core.lua]:858: in function 'AddMessage'\n"
+	local function line(stack, text) client.stack = wrapped .. stack DEFAULT_CHAT_FRAME:AddMessage(text) client.stack = nil end
+	line("[Interface/AddOns/ChatTailor/Core.lua]:738: in function <Interface/AddOns/ChatTailor/Core.lua:560>\n[tail call]: ?\n"
+		.. "[Interface/AddOns/Blizzard_ChatFrameBase/Shared/ChatFrame.lua]:14: in function <Interface/AddOns/Blizzard_ChatFrameBase/Shared/ChatFrame.lua:3>", "[Somebody]: psst")
+	line("[Interface/AddOns/Blizzard_FrameXML/Shared/Some.lua]:5: in function 'Show'", "a line of the game")
+	same(J.CountKind("chat"), 1, "a wrapper does not own people's words or the game's lines")
+	line("[Interface/AddOns/Blizzard_PrintHandler/Blizzard_PrintHandler.lua]:70: in function <Interface/AddOns/Blizzard_PrintHandler/Blizzard_PrintHandler.lua:60>\n"
+		.. "[C]: in function 'print'\n[Interface/AddOns/BagLedger/Core.lua]:9: in function 'Report'", "Bags sorted")
+	same(J.List("chat", "BagLedger")[1] and J.List("chat", "BagLedger")[1].text, "Bags sorted", "the line belongs to its author, not to the wrapper")
+	client.stack = "[Interface/AddOns/RingTimer/Core.lua]:432: in function 'Print'" DEFAULT_CHAT_FRAME:AddMessage("Ring shown") client.stack = nil
+	same(#J.List("chat", "RingTimer"), 1, "the wrapper still owns what it prints itself")
 	-- An addon changes a value, the player sets another one, the addon changes it again.
 	by("Questline", function() C_CVar.SetCVar("Sound_MasterVolume", "0.1") end)
 	by("Blizzard_Settings_Shared", function() C_CVar.SetCVar("Sound_MasterVolume", "0.5") end)
 	by("Questline", function() C_CVar.SetCVar("Sound_MasterVolume", "0.1") end)
 	for _, one in ipairs(J.List("setting", "Questline")) do same(one.old, "0.5", "going back means the player's latest value") end
+	-- On and off again: nothing changed, so nothing to show, to count or to restore.
+	J.MarkSeen()
+	local settings = J.CountKind("setting")
+	C_CVar.SetCVar("autoLootDefault", "0")
+	J.MarkSeen()
+	by("RingTimer", function() C_CVar.SetCVar("autoLootDefault", "1") end)
+	same(J.CountKind("setting"), settings + 1, "a changed setting is listed")
+	same(J.unseen, 1, "and counted as new")
+	by("RingTimer", function() C_CVar.SetCVar("autoLootDefault", "0") end)
+	same(J.CountKind("setting"), settings, "a setting that was put back is not a change")
+	same(J.unseen, 0, "and not news")
+	by("RingTimer", function() C_CVar.SetCVar("autoLootDefault", "1") end)
+	same(J.List("setting", "RingTimer")[1].old, "0", "a later real change still knows the old value")
 	for i = 1, 400 do client.now = client.now + 0.1 by("ChatTailor", function() DEFAULT_CHAT_FRAME:AddMessage("line " .. string.char(97 + i % 26) .. string.char(97 + i % 23) .. string.char(97 + i % 19)) end) end
 	check(#J.items <= 150, "the list has an end")
 	same(J.CountKind("error"), 1, "chatter does not push errors out")
@@ -538,6 +563,14 @@ group("collector", function()
 	local launchers = {}
 	for _, f in ipairs(client.frames) do if f.family and f.icon and f:IsVisible() then launchers[f.family.name] = f end end
 	check(launchers.Platewright and launchers.Helper1, "addons without a button are there") check(not launchers.Meterly and not launchers.Helper9, "but none twice, and none that cannot be opened")
+	do
+		-- One with nothing but a settings page: the client opens that only after the fight.
+		local open, tries = ns.Owner.Open, 0
+		ns.Owner.Open = function() tries = tries + 1 return not ns.InCombat() end
+		client.printed = {} client.fight() launchers.Platewright:Click("LeftButton") client.pass(1)
+		check(ns.Drawer.IsOpen() and tries == 1 and #client.printed == 1, "refused in a fight, the menu stays") client.peace() client.pass(1)
+		same(tries, 2, "and it opens after it") ns.Owner.Open = open
+	end
 	launchers.Platewright:Click("LeftButton") same(client.clicked, "PlatewrightLeftButton", "a click opens the addon") client.pass(1)
 	check(not ns.Drawer.IsOpen(), "and the menu gets out of the way")
 	ns.Drawer.Open(true) client.pass(1) launchers.Helper1:Click("LeftButton") check(client.error, "a broken one is reported, nothing else happens")
@@ -766,7 +799,7 @@ end)
 group("pointer", function()
 	start()
 	local T = ns.Pointer
-	client.combat = true T.Start() check(not T.active, "not in combat") client.combat = false
+	ns.db.window.stays = false client.combat = true T.Start() check(not T.active, "not in combat") client.combat = false
 	client.source = "Interface/AddOns/Mapkeeper/Core.lua:3"
 	local window = CreateFrame("Frame", "MapkeeperWindow", UIParent)
 	window:SetSize(300, 200) window:SetPoint("CENTER")
@@ -832,7 +865,7 @@ end)
 
 -- Foreign buttons that misbehave, notices cut short by a fight, damaged saves.
 group("keys", function()
-	start({ window = { fight = false } })
+	start({ window = { stays = true } })
 	local L, POINT = ns.L, "OVERSEER_POINT"
 	local function field(label) for _, f in ipairs(client.frames) do if f.kind == "Button" and f:IsVisible() and f.tipTitle == L.BIND_POINT then return (not label or f.text:GetText() == label) and f end end end
 	local function button(label) for _, f in ipairs(client.frames) do if f.kind == "Button" and f:IsVisible() and type(f.text) == "table" and f.text:GetText() == label and f.tipTitle ~= L.BIND_POINT then return f end end end
@@ -1001,9 +1034,13 @@ group("aside", function()
 	-- Its own things can be named, but not hidden behind the back of their settings.
 	T.Start() client.focus = ns.MapButton.frame client.pass(0.5) client.fire("MODIFIER_STATE_CHANGED", "LCTRL", 1) client.pass(0.5) check(not press(ns.L.HIDE_WINDOW), "never hides itself") client.focus = nil T.Stop(true) client.pass(1)
 
+	check(ns.db.window.stays, "combat use is on after an install") ns.db.window.stays = false
 	check(W.IsOpen(), "open") T.Start() client.pass(1) client.fight() client.pass(1) check(not T.active and not W.IsOpen() and not docked(), "a fight clears the screen") client.peace() client.pass(2) check(not W.IsOpen(), "and nothing pops up after it")
 	W.Open("journal") client.pass(1) client.fight() client.pass(1) check(not W.IsOpen(), "the window closes in a fight") client.peace()
-	ns.db.window.fight = false W.Open("journal") client.pass(1) client.fight() T.Start() check(not T.active and W.IsOpen(), "or stays when the player wants it, also when pointing is refused") client.peace()
+	ns.db.window.stays = true W.Open("journal") client.pass(1) client.fight() client.pass(1) check(W.IsOpen(), "or stays when the player wants it")
+	T.Start() client.focus = window client.pass(0.5) client.fire("MODIFIER_STATE_CHANGED", "LCTRL", 1) client.pass(0.5) check(T.active and not press(ns.L.HIDE_WINDOW), "points in a fight, but hides nothing")
+	client.peace() client.pass(0.5) client.fight() client.pass(0.5) check(T.active, "a new fight does not end it") client.peace() client.pass(0.5) check(press(ns.L.HIDE_WINDOW), "after it the button is back") window:Show()
+	W.Open("journal") client.pass(1) client.fight() client.focus = nil T.Start() client.pass(0.5) T.Stop(true) client.pass(1) check(W.IsOpen(), "and the window returns in a fight") client.peace()
 	W.Close() client.pass(1) T.Start() client.pass(1) check(not docked(), "without a window there is no plate") T.Stop(true) client.pass(1) check(not W.IsOpen(), "and none appears")
 	W.Open("journal") client.pass(1) W.Close() W.Open("journal") client.pass(1) check(W.IsOpen("journal"), "opened again while still fading")
 	UIParent:Hide() UIParent:Show() client.pass(1) check(OverseerWindow.ticker, "the figures stay alive after the interface was hidden")

@@ -81,7 +81,7 @@ ns.DEFAULTS = {
 	greeted = false,
 	motion = true,
 	updates = true,
-	window = { scale = 1, fight = true },
+	window = { scale = 1, stays = true },
 }
 
 -- Fills in missing keys and replaces values of the wrong type.
@@ -166,6 +166,11 @@ function ns.InCombat()
 	return fighting or InCombatLockdown() and true or false
 end
 ns.On("PLAYER_REGEN_DISABLED", function() fighting = true end)
+
+-- The window and the pointer only read, so the player may keep them in combat.
+function ns.MustHide()
+	return ns.InCombat() and not ns.db.window.stays
+end
 
 -- Runs job now or on PLAYER_REGEN_ENABLED. Jobs are keyed by name, the last one wins.
 local waiting = {}

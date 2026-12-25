@@ -183,7 +183,7 @@ function page.Build(parent)
 	switch(screen, L.OWN_BUTTON, L.OWN_BUTTON_TIP, function() return db.map.shown end, ns.MapButton.Show)
 	switch(screen, L.BAG_BUTTON, L.BAG_TIP, function() return db.bag.shown and db.buttons.gather end, ns.MapButton.ShowBag)
 	choice(screen, L.BADGE, L.BADGE_TIP, badges)
-	switch(screen, L.FIGHT_CLOSE, nil, function() return db.window.fight end, function(on) db.window.fight = on end)
+	switch(screen, L.FIGHT_USE, L.FIGHT_USE_TIP, function() return db.window.stays end, function(on) db.window.stays = on end)
 	switch(screen, L.UPDATE_WATCH, L.UPDATE_TIP, function() return db.updates end, ns.Version.SetOn)
 	local back = K.Button(screen, L.PUT_BACK, putBack)
 	back.tipTitle, back.tipText = L.PUT_BACK, L.PUT_BACK_TIP

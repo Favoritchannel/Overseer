@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.3
+
+- **Works in combat.** The window stays open in a fight and you can point at things. One switch on the Settings page turns this off. Graphics, keys and other addons' settings still wait for the end of the fight.
+- **What happened** names the addon that printed a chat line, even when other addons change or filter the chat. Before, the line could be credited to the wrong addon.
+- A setting that an addon changes and puts straight back is no longer listed as a change.
+- Messages from other players no longer appear in **What happened** when a chat addon is installed.
+
 ## 1.1.2
 
 - The addon menu opens calmly: icons fade in where they belong and no longer appear twice.

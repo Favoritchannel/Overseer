@@ -309,12 +309,12 @@ end
 -- frames at once.
 function W.Return(owner)
 	if not aside or aside.owner ~= owner then return false end
-	local open = aside.open and not ns.InCombat()
+	local open = aside.open and not ns.MustHide()
 	putAway()
 	if open then
 		C_Timer.After(0, function()
 			-- A Blizzard panel is open; do not cover it.
-			if ns.InCombat() or ns.Pointer.active or ns.Call(GetUIPanel, "center") then return end
+			if ns.MustHide() or ns.Pointer.active or ns.Call(GetUIPanel, "center") then return end
 			W.Open()
 		end)
 	end
@@ -327,7 +327,8 @@ function W.Dismiss(owner)
 end
 
 ns.On("PLAYER_REGEN_DISABLED", function()
-	if ns.db.window.fight then W.Close() end
+	if ns.db.window.stays then return end
+	W.Close()
 	W.Dismiss()
 end)
 

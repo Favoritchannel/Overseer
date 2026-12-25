@@ -157,6 +157,7 @@ local function describe(frame)
 	card.hint:SetText(pinned and L.POINT_AGAIN or L.POINT_HINT)
 
 	local real = currentOwner and currentOwner ~= ns.GAME
+	local calm = not ns.InCombat()
 	local y = math.max(card.title:GetStringHeight() + card.kind:GetStringHeight() + 21, 58)
 	if summary then
 		card.more:SetPoint("TOPLEFT", 16, -y - 6)
@@ -164,8 +165,8 @@ local function describe(frame)
 	end
 	card.close:SetShown(pinned)
 	card.open:SetShown(pinned and real)
-	card.settings:SetShown(pinned and real and O.HasSettings(currentOwner))
-	card.hide:SetShown(pinned and real and owner ~= folder and owner == currentOwner and not Read(wholeWindow(frame, owner), "IsProtected"))
+	card.settings:SetShown(pinned and real and calm and O.HasSettings(currentOwner))
+	card.hide:SetShown(pinned and real and calm and owner ~= folder and owner == currentOwner and not Read(wholeWindow(frame, owner), "IsProtected"))
 	if pinned then
 		local x = 16
 		for _, button in ipairs({ card.open, card.settings, card.hide }) do
@@ -334,7 +335,7 @@ local function pin()
 end
 
 function T.Start()
-	if ns.InCombat() then
+	if ns.MustHide() then
 		ns.Print(L.NOT_IN_COMBAT)
 		return
 	end
@@ -383,7 +384,14 @@ ns.On("MODIFIER_STATE_CHANGED", function(key, down)
 		pin()
 	end
 end)
-ns.On("PLAYER_REGEN_DISABLED", function() T.Stop() end)
+
+-- Hiding windows and opening settings is blocked in combat: a pinned card shows or drops those buttons.
+local function fightChanged()
+	if not T.active then return end
+	if ns.MustHide() then T.Stop() elseif pinned then describe(current) end
+end
+ns.On("PLAYER_REGEN_DISABLED", fightChanged)
+ns.On("PLAYER_REGEN_ENABLED", fightChanged)
 
 ----------------------------------------------------------------------------------------------------
 -- Hide until reload

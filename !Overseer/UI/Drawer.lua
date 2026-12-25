@@ -53,11 +53,16 @@ local function launch(cell, family)
 		b:SetScript("OnClick", function(self, which)
 			K.ClickSound()
 			K.HideTip(self)
-			D.Close()
+			local name = self.family.name
 			if which == "RightButton" then
-				ns.Window.OpenAddon(self.family.name)
-			elseif not O.Open(self.family.name) then
-				ns.Print(L.NOT_IN_COMBAT)
+				D.Close()
+				ns.Window.OpenAddon(name)
+			elseif O.Open(name) then
+				D.Close()
+			else
+				-- The client does not open its settings panel in combat.
+				ns.Print(L.OPENS_LATER:format(self.family.title))
+				ns.AfterCombat("launch", function() O.Open(name) end)
 			end
 		end)
 		cell.launch = b
